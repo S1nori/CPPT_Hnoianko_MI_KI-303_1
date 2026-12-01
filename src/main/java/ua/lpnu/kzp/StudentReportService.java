@@ -9,7 +9,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Calculates student registry metrics for Variant 6 from {@link Student} entities
+ * Calculates student registry metrics for Variant 6 polymorphically from {@link Learner} entities
  * and formats/writes reports.
  */
 public final class StudentReportService {
@@ -18,49 +18,76 @@ public final class StudentReportService {
     }
 
     /**
-     * Aggregated statistics for valid student records.
+     * Aggregated statistics for valid learner records.
      *
-     * @param validCount       number of valid student records
-     * @param averageScore     arithmetic mean of student average scores (0.0 if none)
-     * @param maxScore         highest student average score (0.0 if none)
-     * @param scholarshipCount number of students receiving a scholarship
+     * @param validCount       number of valid learner records
+     * @param averageScore     arithmetic mean of average scores (0.0 if none)
+     * @param maxScore         highest average score (0.0 if none)
+     * @param scholarshipCount number of learners receiving a scholarship
+     * @param averageRating    arithmetic mean of polymorphic ratings (0.0 if none)
+     * @param maxRating        highest polymorphic rating (0.0 if none)
      */
     public record StudentMetrics(
             int validCount,
             double averageScore,
             double maxScore,
-            int scholarshipCount) {
+            int scholarshipCount,
+            double averageRating,
+            double maxRating) {
+
+        /**
+         * Preserves backward compatibility with 4-argument calls from Lab 01/02.
+         */
+        public StudentMetrics(
+                int validCount,
+                double averageScore,
+                double maxScore,
+                int scholarshipCount) {
+            this(validCount, averageScore, maxScore, scholarshipCount, averageScore, maxScore);
+        }
     }
 
     /**
-     * Computes the four Variant 6 metrics from validated {@link Student} records.
+     * Computes Variant 6 metrics polymorphically across {@link Learner} subtypes
+     * without type branching.
      *
-     * @param students list of validated student entities
+     * @param learners list of validated learner entities
      * @return computed {@link StudentMetrics}
      */
-    public static StudentMetrics calculate(List<Student> students) {
-        Objects.requireNonNull(students, "students must not be null");
+    public static StudentMetrics calculate(List<? extends Learner> learners) {
+        Objects.requireNonNull(learners, "learners must not be null");
 
-        if (students.isEmpty()) {
-            return new StudentMetrics(0, 0.0, 0.0, 0);
+        if (learners.isEmpty()) {
+            return new StudentMetrics(0, 0.0, 0.0, 0, 0.0, 0.0);
         }
 
-        int validCount = students.size();
+        int validCount = learners.size();
         double totalScore = 0.0;
         double maxScore = Double.NEGATIVE_INFINITY;
+        double totalRating = 0.0;
+        double maxRating = Double.NEGATIVE_INFINITY;
         int scholarshipCount = 0;
 
-        for (Student student : students) {
-            GradeScholarship entry = student.toGradeScholarship();
+        for (Learner learner : learners) {
+            GradeScholarship entry = learner.toGradeScholarship();
             totalScore += entry.average();
             maxScore = Math.max(maxScore, entry.average());
             if (entry.scholarship()) {
                 scholarshipCount++;
             }
+
+            double rating = learner.calculateRating();
+            totalRating += rating;
+            maxRating = Math.max(maxRating, rating);
         }
 
-        double averageScore = totalScore / validCount;
-        return new StudentMetrics(validCount, averageScore, maxScore, scholarshipCount);
+        return new StudentMetrics(
+                validCount,
+                totalScore / validCount,
+                maxScore,
+                scholarshipCount,
+                totalRating / validCount,
+                maxRating);
     }
 
     /**
