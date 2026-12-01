@@ -76,7 +76,7 @@ public final class Main {
         try {
             List<String> rawLines = CsvReader.readLines(inputPath);
             ValidationResult validation = DataValidator.validateAll(rawLines);
-            StudentMetrics metrics = StudentReportService.calculate(validation.validStudents());
+            StudentMetrics metrics = StudentReportService.calculate(validation.validLearners());
             String report = StudentReportService.formatReport(metrics, validation.errors());
 
             System.out.printf(Locale.ROOT, "%s", report);
@@ -92,7 +92,7 @@ public final class Main {
 
     private static void printHelp() {
         System.out.printf(
-                "Використання: java -jar target/lab01-1.1.0.jar [--help] [--version] [--input <файл>] [--output <файл>]%n"
+                "Використання: java -jar target/lab01-1.2.0.jar [--help] [--version] [--input <файл>] [--output <файл>]%n"
                         + "  --help             показати довідку%n"
                         + "  --version          вивести версію програми та номер збірки%n"
                         + "  --input <файл>     шлях до вхідного CSV-файла (за замовчуванням: data/input.csv)%n"
