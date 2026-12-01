@@ -64,7 +64,7 @@
 - `.\mvnw.cmd clean verify package` — успішна компіляція (Java 21), 27/27 тестів JUnit 5, статичний аналіз SpotBugs (`0 errors`) та пакування `target/lab01-1.2.0.jar`.
 - `java -jar target/lab01-1.2.0.jar --version` — виводить `1.2.0+local` (у GitHub Actions — `1.2.0+<run_number>`).
 - **Git-тег версії:** `v1.2.0`.
-- **Посилання на запуск GitHub Actions та JAR-артефакти:** `<вставити посилання на workflow run після push>`.
+- **Посилання на запуск GitHub Actions та JAR-артефакти:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/actions/runs/46726438036?pr=17.
 
 ## 11. GitHub Issues і Pull Request
 Розробка виконувалася в окремій гілці `lab-03` із фіксацією завдань у GitHub Issues (`#13`–`#16`) та злиттям у `main` через Pull Request `#17` із ключовими словами `Closes #13..#16`:
@@ -137,5 +137,5 @@
 - **GitHub-репозиторій:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1
 - **Pull Request #17:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/pull/17
 - **GitHub Issues (#13–#16):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/issues?q=is%3Aissue+is%3Aclosed
-- **GitHub Actions (CI та JAR-артефакти):** `<вставити посилання на workflow run після push>`
+- **GitHub Actions (CI та JAR-артефакти):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/actions/runs/46726438036?pr=17
 - **Релізний Git-тег `v1.2.0`:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/tree/v1.2.0
