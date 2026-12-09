@@ -4,12 +4,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.DoubleSummaryStatistics;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
- * Calculates student registry metrics for Variant 6 polymorphically from {@link Learner} entities
+ * Calculates student registry metrics for Variant 6 using declarative Stream API pipelines
  * and formats/writes reports.
  */
 public final class StudentReportService {
@@ -48,8 +50,8 @@ public final class StudentReportService {
     }
 
     /**
-     * Computes Variant 6 metrics polymorphically across {@link Learner} subtypes
-     * without type branching.
+     * Computes Variant 6 metrics declaratively via Stream API across {@link Learner} subtypes
+     * without manual accumulation loops or subtype branching.
      *
      * @param learners list of validated learner entities
      * @return computed {@link StudentMetrics}
@@ -61,33 +63,23 @@ public final class StudentReportService {
             return new StudentMetrics(0, 0.0, 0.0, 0, 0.0, 0.0);
         }
 
-        int validCount = learners.size();
-        double totalScore = 0.0;
-        double maxScore = Double.NEGATIVE_INFINITY;
-        double totalRating = 0.0;
-        double maxRating = Double.NEGATIVE_INFINITY;
-        int scholarshipCount = 0;
+        DoubleSummaryStatistics scoreStats = learners.stream()
+                .collect(Collectors.summarizingDouble(Learner::getAverage));
 
-        for (Learner learner : learners) {
-            GradeScholarship entry = learner.toGradeScholarship();
-            totalScore += entry.average();
-            maxScore = Math.max(maxScore, entry.average());
-            if (entry.scholarship()) {
-                scholarshipCount++;
-            }
+        DoubleSummaryStatistics ratingStats = learners.stream()
+                .collect(Collectors.summarizingDouble(Learner::calculateRating));
 
-            double rating = learner.calculateRating();
-            totalRating += rating;
-            maxRating = Math.max(maxRating, rating);
-        }
+        int scholarshipCount = (int) learners.stream()
+                .filter(Learner::isScholarship)
+                .count();
 
         return new StudentMetrics(
-                validCount,
-                totalScore / validCount,
-                maxScore,
+                (int) scoreStats.getCount(),
+                scoreStats.getAverage(),
+                scoreStats.getMax(),
                 scholarshipCount,
-                totalRating / validCount,
-                maxRating);
+                ratingStats.getAverage(),
+                ratingStats.getMax());
     }
 
     /**
