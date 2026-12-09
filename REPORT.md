@@ -163,5 +163,5 @@ public static final Comparator<Learner> BY_AVERAGE_DESC_THEN_NAME =
 - **GitHub-репозиторій:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1
 - **Pull Request #22:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/pull/22
 - **GitHub Issues (#18–#21):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/issues?q=is%3Aissue+is%3Aclosed
-- **GitHub Actions (CI та JAR-артефакти):** `<вставити посилання на workflow run після push>`
+- **GitHub Actions (CI та JAR-артефакти):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/actions/runs/48334898639?pr=22
 - **Релізний Git-тег `v1.3.0`:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/tree/v1.3.0
