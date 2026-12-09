@@ -92,7 +92,7 @@ public final class Main {
 
     private static void printHelp() {
         System.out.printf(
-                "Використання: java -jar target/lab01-1.3.0.jar [--help] [--version] [--input <файл>] [--output <файл>]%n"
+                "Використання: java -jar target/lab01-1.2.0.jar [--help] [--version] [--input <файл>] [--output <файл>]%n"
                         + "  --help             показати довідку%n"
                         + "  --version          вивести версію програми та номер збірки%n"
                         + "  --input <файл>     шлях до вхідного CSV-файла (за замовчуванням: data/input.csv)%n"
