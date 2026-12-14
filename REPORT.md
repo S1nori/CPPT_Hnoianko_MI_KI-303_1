@@ -143,6 +143,6 @@
 * **Гілка розробки (`lab-05`):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/tree/lab-05
 * **Pull Request #28:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/pull/28
 * **GitHub Issues (`#23`–`#27`):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/issues?q=is%3Aissue+is%3Aclosed
-* **GitHub Actions (CI на Ubuntu, Windows, macOS та JAR-артефакти):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/actions/runs/<RUN_ID>
+* **GitHub Actions (CI на Ubuntu, Windows, macOS та JAR-артефакти):** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/actions/runs/49374800157
 * **Релізний Git-тег `v1.4.0`:** https://github.com/S1nori/CPPT_Hnoianko_MI_KI-303_1/tree/v1.4.0
 * **Створений CSV-файл результатів експорту:** `out/students-export.csv` (кодування UTF-8 без BOM; лістинг наведено у розділі 8)
