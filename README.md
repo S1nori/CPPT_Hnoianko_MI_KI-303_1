@@ -1,36 +1,27 @@
-# Реєстр студентів (Варіант № 6)
+# CPPT_Hnoianko_MI_KI-303_1 — Реєстр студентів (Варіант № 6)
 
-Консольний Java-застосунок для зчитування, валідації та декларативного потокового аналізу записів реєстру студентів за допомогою **Stream API**, ієрархії спадкування `Learner` (`Bachelor`, `Master`) та перелічуваного типу `StudyStatus`.
+Консольний Java-застосунок з дисципліни **«Кросплатформні засоби програмування»** (НУ «Львівська політехніка», кафедра ЕОМ, варіант № 6 — **«Реєстр студентів»**).
 
-## Архітектура та компоненти моделі
-* **`StudyStatus`** (`ua.lpnu.kzp.StudyStatus`) — `enum` статусу навчання (`SCHOLARSHIP`, `REGULAR`) із текстовим поданням `label()` та коефіцієнтом рейтингу `ratingMultiplier()`.
-* **`Learner`** (`ua.lpnu.kzp.Learner`) — базовий абстрактний клас із перевіркою інваріантів у конструкторі (`name`, `group`, `course`, `average`, `scholarship`, `status`), фабрикою `Learner.fromCsv(String)`, узгодженими `equals`/`hashCode` та поліморфним методом `calculateRating()`.
-* **`Bachelor` / `Master` / `Student`** — підтипи `Learner` для бакалаврату (1–4 курси), магістратури (5+ курси з бонусом за наукову роботу `researchBonus`) та зворотної сумісності.
-* **`StudentQueryService`** (`ua.lpnu.kzp.StudentQueryService`) — набір чистих потокових запитів Stream API для варіанта № 6 без побічних ефектів і розгалужень за типом:
-  * `findHonorLearners` / `filterByMinAverage` (`filter`) — відбір студентів із середнім балом не нижче порогу `90.0`;
-  * `mapToNames` (`map`) — перетворення колекції у список ПІБ;
-  * `countByGroup` (`Collectors.groupingBy` + `TreeMap` + `counting`) — підрахунок кількості студентів за академічною групою;
-  * `summarizeAverage` (`Collectors.summarizingDouble`) — зведена статистика середнього балу (`count`, `sum`, `min`, `average`, `max`);
-  * `top5ByAverage` / `topByAverage` (`sorted` + складений компаратор `BY_AVERAGE_DESC_THEN_NAME` + `limit`) — вибір перших `N` записів за балом за спаданням і ПІБ за зростанням;
-  * `findByName` (`filter` + `findFirst`) — безпечний пошук за ПІБ із поверненням `Optional<Learner>`.
-* **`StudentReportService`** — обчислює підсумкові метрики реєстру через конвеєри Stream API (`summarizingDouble`, `filter().count()`) та формує текстовий звіт.
+## Можливості застосунку (v1.4.0)
 
-## Формат вхідних даних (`data/input.csv`)
-Кодування: `UTF-8`, роздільник полів: `;`, порядок полів:
-`name;group;course;average;scholarship`
+* **Читання та валідація даних (`CsvReader`, `DataValidator`):** зчитування вхідного файлу `data/input.csv` у кодуванні UTF-8, перевірка формату та діапазонів значень із фіксацією помилкових рядків.
+* **Поліморфна модель (`Learner`, `Bachelor`, `Master`, `StudyStatus`):** обчислення рейтингового бала та стипендіального статусу без розгалужень `instanceof`.
+* **Статистика та Stream API (`StudentReportService`, `StudentQueryService`):** формування текстового звіту `out/report.txt` (кількість коректних записів, середній і максимальний бали, кількість стипендіатів, кількість помилок) та аналітичні вибірки.
+* **Параметризоване сховище (`Repository<T>`):** типобезпечне зберігання записів у пам’яті без `raw types`, повернення незмінного знімка (`all()`) та пошук за `Predicate<? super T>`.
+* **Універсальний рефлексивний CSV-експорт (`@CsvColumn`, `CsvExporter`, `CsvParser`):** експорт довільного плоского класу (`LearnerRecord` для варіанта № 6) у UTF-8 файл `out/students-export.csv` із детермінованим заголовком, екрануванням ком, лапок і перенесень рядків та перевіркою `round-trip`.
+* **Власний виняток (`DataStorageException`):** перевірюваний виняток зі збереженням першопричини (`cause`) для помилок формату, рефлексії та файлової системи.
 
-Приклад:
-```text
-Іван Петренко;КІ-301;3;87.5;true
-Марія Коваль;КІ-502;5;92.0;false
-```
+## Вимоги та запуск
 
-## Збірка, перевірка та запуск
-```powershell
-.\mvnw.cmd test
-.\mvnw.cmd verify
-.\mvnw.cmd package
-java -jar target/lab01-1.3.0.jar --version
-java -jar target/lab01-1.3.0.jar --input data/input.csv --output out/report.txt
-```
-На macOS та Ubuntu замість `.\mvnw.cmd` використовуйте `./mvnw`.
+* **Java:** JDK 21 (Eclipse Temurin)
+* **Збірка:** Maven Wrapper (`mvnw.cmd` для Windows, `./mvnw` для Linux/macOS)
+
+```bash
+# Запуск усіх 42 тестів JUnit 5, статичного аналізу SpotBugs та збірка JAR
+./mvnw clean verify package
+
+# Перевірка версії
+java -jar target/lab01-1.4.0.jar --version
+
+# Запуск обробки даних та UTF-8 CSV-експорту з перевіркою round-trip
+java -jar target/lab01-1.4.0.jar --export out/students-export.csv
